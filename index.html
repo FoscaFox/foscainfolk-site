@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17130f">
+  <meta name="theme-color" content="#fbf5ea">
   <meta name="description" content="Fosca in Folk: festival, musica e appunti dal mondo balfolk. Festival, music and notes from the balfolk world.">
   <title>Fosca in Folk — Newsletter</title>
   <link rel="canonical" href="https://foscainfolk.eu/">
@@ -18,14 +18,16 @@
   <meta property="og:locale:alternate" content="en_US">
   <style>
     :root {
-      color-scheme: dark;
-      --ground: #17130f;
-      --surface: #211b16;
-      --ink: #f5efe6;
-      --muted: #c0b2a2;
-      --accent: #e6a15c;
-      --line: #4a3c30;
-      --form-height: 44rem;
+      color-scheme: light;
+      --ground: #fbf5ea;
+      --surface: #fffaf2;
+      --ink: #40352d;
+      --muted: #75665a;
+      --accent: #9a5d43;
+      --accent-soft: #f1d7c5;
+      --line: #e5d8c8;
+      --radius: 16px;
+      --form-height: 36rem;
       --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
     * { box-sizing: border-box; }
@@ -36,9 +38,10 @@
       color: var(--ink);
       font: 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
+    ::selection { background: var(--accent-soft); color: var(--ink); }
     a { color: inherit; text-underline-offset: .2em; transition: color 150ms var(--ease); }
     a:hover { color: var(--accent); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     [hidden] { display: none !important; }
     .skip {
       position: absolute;
@@ -46,17 +49,17 @@
       left: 1rem;
       padding: .6rem 1rem;
       background: var(--accent);
-      color: var(--ground);
+      color: var(--surface);
       z-index: 2;
     }
     .skip:focus { top: 1rem; }
-    .shell { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+    .shell { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding: 2rem 0;
+      padding: 1.25rem 0;
       border-bottom: 1px solid var(--line);
     }
     .brand {
@@ -68,8 +71,15 @@
     .lang-nav { display: flex; gap: 1.25rem; }
     .lang-nav a { color: var(--muted); text-decoration: none; padding-block: .35rem; }
     .lang-nav a[aria-current="page"] { color: var(--accent); border-bottom: 1px solid var(--accent); }
-    .hero { max-width: 50rem; padding: clamp(3rem, 8vw, 7rem) 0 2rem; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(22rem, 36rem);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+      padding: clamp(2rem, 5vw, 4rem) 0 3rem;
+    }
     .eyebrow {
+      margin: 0;
       color: var(--accent);
       font-size: .78rem;
       font-weight: 700;
@@ -77,45 +87,62 @@
       text-transform: uppercase;
     }
     h1 {
-      max-width: 12ch;
-      margin: .6rem 0 1.5rem;
-      font: 400 clamp(2.6rem, 7vw, 5.8rem)/.98 Georgia, "Times New Roman", serif;
-      letter-spacing: -.04em;
+      max-width: 13ch;
+      margin: .8rem 0 1.25rem;
+      font: 400 clamp(2.5rem, 5vw, 4.6rem)/1.02 Georgia, "Times New Roman", serif;
+      letter-spacing: -.035em;
     }
-    .lead { max-width: 60ch; color: var(--muted); font-size: 1.1rem; }
-    .form-section { max-width: 42rem; padding: 2rem 0 4rem; }
-    .form-section h2 { margin: 0 0 1rem; font: 400 1.6rem/1.2 Georgia, "Times New Roman", serif; }
+    .lead { max-width: 55ch; margin: 0; color: var(--muted); font-size: 1.08rem; }
+    .signup {
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(64, 53, 45, .06);
+    }
+    .signup h2 { margin: 0 0 1rem; font: 400 1.45rem/1.2 Georgia, "Times New Roman", serif; }
     .brevo-form {
       display: block;
       width: 100%;
       max-width: 100%;
       height: var(--form-height);
       border: 0;
-      background: var(--surface);
+      background: #fff;
     }
-    .note { color: var(--muted); font-size: .9rem; }
-    .privacy {
-      max-width: 65ch;
-      padding: 3rem 0;
-      border-top: 1px solid var(--line);
-      scroll-margin-top: 2rem;
+    .note { margin: .8rem 0 0; color: var(--muted); font-size: .86rem; }
+    .privacy { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .privacy + .privacy { border-top: 0; }
+    .privacy summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      cursor: pointer;
+      font-weight: 650;
+      list-style: none;
     }
-    .privacy h2 { margin: 0; font: 400 2rem/1.2 Georgia, "Times New Roman", serif; }
-    .privacy h3 { margin: 1.8rem 0 .4rem; font-size: 1rem; }
-    .privacy p, .privacy li { color: var(--muted); }
+    .privacy summary::-webkit-details-marker { display: none; }
+    .summary-icon::before { content: "+"; color: var(--accent); font-size: 1.4rem; }
+    .privacy[open] .summary-icon::before { content: "−"; }
+    .privacy-body { max-width: 65ch; padding: 0 0 2rem; scroll-margin-top: 2rem; }
+    .privacy-body h2 { margin: 0; font: 400 1.8rem/1.2 Georgia, "Times New Roman", serif; }
+    .privacy-body h3 { margin: 1.6rem 0 .4rem; font-size: 1rem; }
+    .privacy-body p, .privacy-body li { color: var(--muted); }
     .footer {
       display: flex;
       justify-content: space-between;
       gap: 1rem;
       padding: 2rem 0;
-      border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: .85rem;
     }
-    @media (max-width: 40rem) {
+    @media (max-width: 52rem) {
+      :root { --form-height: 42rem; }
       .shell { width: calc(100% - 2rem); }
-      .header { align-items: flex-start; }
-      .hero { padding-top: 3rem; }
+      .layout { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem 0 2rem; }
+      h1 { font-size: clamp(2.3rem, 11vw, 3.4rem); }
+      .signup { padding: 1rem; }
       .footer { flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -135,13 +162,13 @@
   </header>
 
   <main id="main" class="shell">
-    <section data-lang-panel="it" lang="it">
-      <div class="hero">
+    <section class="layout" data-lang-panel="it" lang="it">
+      <div class="intro">
         <p class="eyebrow">Newsletter mensile · Italiano / English</p>
         <h1>Restiamo in contatto, fuori dagli algoritmi.</h1>
-        <p class="lead">Festival, musica e appunti dal mondo balfolk. Una email quando c’è qualcosa da condividere, senza rumore e senza obbligo di usare i social.</p>
+        <p class="lead">Festival, musica e appunti dal mondo balfolk. Un’email quando c’è qualcosa da condividere, senza rumore e senza obbligo di usare i social.</p>
       </div>
-      <div class="form-section">
+      <div class="signup">
         <h2>Iscriviti alla newsletter</h2>
         <iframe
           class="brevo-form"
@@ -151,17 +178,17 @@
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
           src="https://ab8dc35f.sibforms.com/v2/serve/MUIFAMDHAo8mV28zBpT1vzeECznMJ7aPKQh9rxxiyTeTR0cyCe9-1VawxjpdJk9cTYiJTTOqK_CDhUljQ3m_epo6ujZTjzQe1e4maZOLn1ZN2kYYKbSWCaIWw2jn7etiOUGnL9ZzlKIjwQUOhg8Kp-t9zKAtQNaRZajxSUa2glQkkiPqX61PPRNqHntK7n4DE1q7iZ2dvihL1r0b7Q=="></iframe>
-        <p class="note">Dopo l’iscrizione riceverai un’email di conferma. <a href="#privacy-it">Leggi l’informativa privacy</a>.</p>
+        <p class="note">Dopo l’iscrizione riceverai un’email di conferma. <a href="#privacy-it">Privacy e cookie</a>.</p>
       </div>
     </section>
 
-    <section data-lang-panel="en" lang="en">
-      <div class="hero">
+    <section class="layout" data-lang-panel="en" lang="en">
+      <div class="intro">
         <p class="eyebrow">Monthly newsletter · Italiano / English</p>
         <h1>Let’s stay in touch, beyond the algorithms.</h1>
         <p class="lead">Festivals, music and notes from the balfolk world. One email when there is something worth sharing, without the noise and without having to use social media.</p>
       </div>
-      <div class="form-section">
+      <div class="signup">
         <h2>Subscribe to the newsletter</h2>
         <iframe
           class="brevo-form"
@@ -171,39 +198,51 @@
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
           src="https://ab8dc35f.sibforms.com/v2/serve/MUIFAG3aBSDkuc5ZjLaUczcfziLr4CjZ6AuvCu84fI8_1UwsJN_XzZFar_etc0bGZ74o3E0RPIxk0H3Shkw89ADN2EieZrd8wUGc1dkr7q_EhvrzMyD_LcRgNcipMmj2IkrZBis02xpEkxIc-LH2Sf3l0RuppuP6YAlWLJpUfPAgd5uMHZhyrpSjoa-KChyKwlOUZFLBNYnL7CJsyw=="></iframe>
-        <p class="note">After subscribing, you will receive a confirmation email. <a href="#privacy-en">Read the privacy notice</a>.</p>
+        <p class="note">After subscribing, you will receive a confirmation email. <a href="#privacy-en">Privacy and cookies</a>.</p>
       </div>
     </section>
 
-    <section id="privacy-it" data-privacy-panel="it" class="privacy" lang="it">
-      <h2>Informativa privacy</h2>
-      <p>Ultimo aggiornamento: 30 dicembre 2026.</p>
-      <h3>Titolare e contatti</h3>
-      <p>Il titolare del trattamento è Fosca Fimiani. Per domande sulla privacy o sulla tua iscrizione scrivi a <a href="mailto:newsletter@foscainfolk.eu">newsletter@foscainfolk.eu</a>.</p>
-      <h3>Dati e finalità</h3>
-      <p>Trattiamo l’indirizzo email e le informazioni che inserisci nel form per gestire l’iscrizione e l’invio della newsletter. La lingua dipende dalla pagina che scegli. Per l’invio della newsletter la base giuridica è il consenso, che puoi revocare in qualsiasi momento.</p>
-      <h3>Provider e conservazione</h3>
-      <p>Il form e l’invio delle email sono gestiti da Brevo; la pagina statica può essere ospitata da GitHub Pages. I provider possono trattare dati tecnici, come indirizzo IP e log, secondo le rispettive informative. Conserviamo i dati finché necessari all’iscrizione; dopo la disiscrizione possiamo conservare un record minimo per evitare nuovi invii.</p>
-      <h3>Cookie e servizi esterni</h3>
-      <p>Questa pagina non installa sistemi di analytics propri. L’iframe Brevo e eventuali CAPTCHA possono utilizzare cookie o tecnologie simili secondo le informative dei rispettivi provider.</p>
-      <h3>I tuoi diritti</h3>
-      <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, opposizione e portabilità dei dati, oltre a revocare il consenso. Puoi anche proporre reclamo al Garante privacy o all’autorità del tuo paese. Per disiscriverti usa il link presente in ogni email oppure scrivici.</p>
-    </section>
+    <details id="privacy-it" data-privacy-panel="it" class="privacy" lang="it">
+      <summary>
+        <span>Privacy, cookie e diritti</span>
+        <span class="summary-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="privacy-body">
+        <h2>Informativa privacy</h2>
+        <p>Ultimo aggiornamento: 30 dicembre 2026.</p>
+        <h3>Titolare e contatti</h3>
+        <p>Il titolare del trattamento è Fosca Fimiani. Per domande sulla privacy o sulla tua iscrizione scrivi a <a href="mailto:newsletter@foscainfolk.eu">newsletter@foscainfolk.eu</a>.</p>
+        <h3>Dati e finalità</h3>
+        <p>Trattiamo l’indirizzo email e le informazioni che inserisci nel form per gestire l’iscrizione e l’invio della newsletter. La lingua dipende dalla pagina che scegli. Per l’invio della newsletter la base giuridica è il consenso, che puoi revocare in qualsiasi momento.</p>
+        <h3>Provider e conservazione</h3>
+        <p>Il form e l’invio delle email sono gestiti da Brevo; la pagina statica può essere ospitata da GitHub Pages. I provider possono trattare dati tecnici, come indirizzo IP e log, secondo le rispettive informative. Conserviamo i dati per tutta la durata dell’iscrizione; dopo la disiscrizione possiamo conservare un record minimo per evitare nuovi invii.</p>
+        <h3>Cookie e servizi esterni</h3>
+        <p>Questa pagina non installa sistemi di analytics propri. L’iframe Brevo e eventuali CAPTCHA possono utilizzare cookie o tecnologie simili secondo le informative dei rispettivi provider.</p>
+        <h3>I tuoi diritti</h3>
+        <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, opposizione e portabilità dei dati, oltre a revocare il consenso. Puoi anche presentare reclamo al Garante privacy o all’autorità del tuo paese. Per disiscriverti usa il link presente in ogni email oppure scrivici.</p>
+      </div>
+    </details>
 
-    <section id="privacy-en" data-privacy-panel="en" class="privacy" lang="en">
-      <h2>Privacy notice</h2>
-      <p>Last updated: 30 December 2026.</p>
-      <h3>Controller and contact</h3>
-      <p>The data controller is Fosca Fimiani. For privacy questions or subscription requests, email <a href="mailto:newsletter@foscainfolk.eu">newsletter@foscainfolk.eu</a>.</p>
-      <h3>Data and purpose</h3>
-      <p>We process your email address and the information you enter in the form to manage your subscription and send the newsletter. The language depends on the page you choose. The legal basis for sending the newsletter is consent, which you can withdraw at any time.</p>
-      <h3>Providers and retention</h3>
-      <p>The form and email delivery are managed by Brevo; the static page may be hosted by GitHub Pages. Providers may process technical data such as IP addresses and logs according to their own privacy notices. We keep data for as long as needed for the subscription; after unsubscribing, we may keep a minimal record to prevent further emails.</p>
-      <h3>Cookies and external services</h3>
-      <p>This page does not install its own analytics. The Brevo iframe and any CAPTCHA services may use cookies or similar technologies according to their respective privacy notices.</p>
-      <h3>Your rights</h3>
-      <p>You may request access, rectification, erasure, restriction, objection and data portability, and you may withdraw consent. You may also lodge a complaint with the Garante privacy or your local authority. To unsubscribe, use the link in every email or contact us.</p>
-    </section>
+    <details id="privacy-en" data-privacy-panel="en" class="privacy" lang="en">
+      <summary>
+        <span>Privacy, cookies and rights</span>
+        <span class="summary-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="privacy-body">
+        <h2>Privacy notice</h2>
+        <p>Last updated: 30 December 2026.</p>
+        <h3>Controller and contact</h3>
+        <p>The data controller is Fosca Fimiani. For privacy questions or subscription requests, email <a href="mailto:newsletter@foscainfolk.eu">newsletter@foscainfolk.eu</a>.</p>
+        <h3>Data and purpose</h3>
+        <p>We process your email address and the information you enter in the form to manage your subscription and send the newsletter. The language depends on the page you choose. The legal basis for sending the newsletter is consent, which you can withdraw at any time.</p>
+        <h3>Providers and retention</h3>
+        <p>The form and email delivery are managed by Brevo; the static page may be hosted by GitHub Pages. Providers may process technical data such as IP addresses and logs according to their own privacy notices. We keep data for as long as needed for the subscription; after unsubscribing, we may keep a minimal record to prevent further emails.</p>
+        <h3>Cookies and external services</h3>
+        <p>This page does not install its own analytics. The Brevo iframe and any CAPTCHA services may use cookies or similar technologies according to their respective privacy notices.</p>
+        <h3>Your rights</h3>
+        <p>You may request access, rectification, erasure, restriction, objection and data portability, and you may withdraw consent. You may also lodge a complaint with the Garante privacy or your local authority. To unsubscribe, use the link in every email or contact us.</p>
+      </div>
+    </details>
   </main>
 
   <footer class="footer shell">
@@ -220,6 +259,18 @@
         it: "Fosca in Folk — Newsletter",
         en: "Fosca in Folk — Newsletter EN"
       };
+
+      function languageFromHash() {
+        if (window.location.hash === "#privacy-it") return "it";
+        if (window.location.hash === "#privacy-en") return "en";
+        return null;
+      }
+
+      function openPrivacyTarget() {
+        const id = window.location.hash.slice(1);
+        const target = id ? document.getElementById(id) : null;
+        if (target?.tagName === "DETAILS") target.open = true;
+      }
 
       function render(value, updateUrl = true) {
         const requested = value === "it" || value === "en" ? value : null;
@@ -238,19 +289,34 @@
         if (updateUrl && window.location.protocol.startsWith("http")) {
           const url = new URL(window.location.href);
           url.searchParams.set("lang", lang);
+          if (url.hash.startsWith("#privacy-")) {
+            url.hash = `privacy-${lang}`;
+          }
           window.history.replaceState(null, "", url);
         }
+        openPrivacyTarget();
       }
 
       links.forEach(link => {
         link.addEventListener("click", event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           render(link.dataset.langLink);
           window.scrollTo({ top: 0, behavior: "auto" });
         });
       });
 
-      render(new URLSearchParams(window.location.search).get("lang"));
+      window.addEventListener("hashchange", () => {
+        const hashLang = languageFromHash();
+        if (hashLang) {
+          render(hashLang, false);
+        } else {
+          openPrivacyTarget();
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      render(params.get("lang") || languageFromHash());
     })();
   </script>
 </body>
