@@ -9,6 +9,7 @@ Static bilingual signup page for Fosca in Folk, intended for GitHub Pages at `ht
 - `index.html`: Italian and English content, privacy notices, styles and language selection.
 - `CNAME`: custom domain for GitHub Pages.
 - `.nojekyll`: static deployment without Jekyll processing.
+- `favicon.svg` and `favicon-32.png`: cream “F” browser icon with PNG fallback.
 
 ## Editing
 
