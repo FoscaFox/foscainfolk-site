@@ -30,6 +30,8 @@
       --line: #e5d8c8;
       --radius: 16px;
       --form-height: 36rem;
+      --form-height: clamp(24rem, calc(100vh - 17rem), 42rem);
+      --form-height: clamp(24rem, calc(100svh - 17rem), 42rem);
       --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
     * { box-sizing: border-box; }
@@ -61,7 +63,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding: 1.25rem 0;
+      padding: 1rem 0;
       border-bottom: 1px solid var(--line);
     }
     .brand {
@@ -75,10 +77,10 @@
     .lang-nav a[aria-current="page"] { color: var(--accent); border-bottom: 1px solid var(--accent); }
     .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(22rem, 36rem);
-      gap: clamp(2rem, 5vw, 5rem);
+      grid-template-columns: minmax(16rem, .7fr) minmax(24rem, 1.3fr);
+      gap: clamp(1.5rem, 3vw, 3rem);
       align-items: start;
-      padding: clamp(2rem, 5vw, 4rem) 0 3rem;
+      padding: clamp(1.25rem, 3vh, 2rem) 0 2rem;
     }
     .eyebrow {
       margin: 0;
@@ -90,19 +92,19 @@
     }
     h1 {
       max-width: 13ch;
-      margin: .8rem 0 1.25rem;
-      font: 400 clamp(2.5rem, 5vw, 4.6rem)/1.02 Georgia, "Times New Roman", serif;
+      margin: .65rem 0 1rem;
+      font: 400 clamp(2.4rem, 4.5vw, 4.2rem)/1.02 Georgia, "Times New Roman", serif;
       letter-spacing: -.035em;
     }
-    .lead { max-width: 55ch; margin: 0; color: var(--muted); font-size: 1.08rem; }
+    .lead { max-width: 38ch; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
     .signup {
-      padding: 1.25rem;
+      padding: 1rem;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: 0 12px 30px rgba(64, 53, 45, .06);
     }
-    .signup h2 { margin: 0 0 1rem; font: 400 1.45rem/1.2 Georgia, "Times New Roman", serif; }
+    .signup h2 { margin: 0 0 .75rem; font: 400 1.3rem/1.2 Georgia, "Times New Roman", serif; }
     .brevo-form {
       display: block;
       width: 100%;
@@ -111,7 +113,7 @@
       border: 0;
       background: #fff;
     }
-    .note { margin: .8rem 0 0; color: var(--muted); font-size: .86rem; }
+    .note { margin: .65rem 0 0; color: var(--muted); font-size: .86rem; }
     .privacy { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .privacy + .privacy { border-top: 0; }
     .privacy summary {
@@ -139,7 +141,15 @@
       color: var(--muted);
       font-size: .85rem;
     }
-    @media (max-width: 52rem) {
+    @media (min-width: 49rem) and (max-height: 44rem) {
+      :root { --form-height: clamp(16rem, calc(100svh - 13rem), 30rem); }
+      .header { padding: .75rem 0; }
+      .layout { padding-top: 1rem; }
+      .signup { padding: .75rem; }
+      .signup h2 { margin-bottom: .5rem; font-size: 1.15rem; }
+      .note { margin-top: .5rem; font-size: .78rem; }
+    }
+    @media (max-width: 48rem) {
       :root { --form-height: 42rem; }
       .shell { width: calc(100% - 2rem); }
       .layout { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem 0 2rem; }
